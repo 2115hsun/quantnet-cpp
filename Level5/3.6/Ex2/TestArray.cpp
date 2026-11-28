@@ -1,9 +1,9 @@
 /*
  * Objective:
- *   Test program that catches ArrayException and prints GetMessage().
- *
- * Changes from previous version (3.6 Exercise 1):
- *   - Catch ArrayException instead of int.
+ *   Test program that accesses an out-of-bounds element and catches the thrown 
+ *   OutOfBoundsException. 
+ * Changes:
+ *   Updated to catch ArrayException instead of int for out-of-bounds access.
  */
 
 #include <iostream>
@@ -11,11 +11,27 @@
 #include "Point.hpp"
 #include "Array.hpp"
 #include "ArrayException.hpp"
-#include "OutOfBoundsException.hpp"
 
 int main()
 {
-    // TODO
+    using namespace Dave::Containers;
+
+    // Array arr(3);
+    // std::cout << arr[5] << std::endl; // Purposely accessing out-of-bounds index to trigger exception
+    // std::cout << "After the bad access" << std::endl;
+
+    // The above segment does not print the exception because there is no handler and the program will call std::terminate()
+    // Now we will add a try/catch block to handle the exception
+
+    try {
+        Array arr(3);
+        std::cout << arr[5] << std::endl; // Purposely accessing out-of-bounds index to trigger exception
+    } catch (const ArrayException& ex) {
+        std::cout << "Error: " << ex.GetMessage() << std::endl;
+    }
+
+    // The program continues normally after handling the exception
+    std::cout << "Program continues normally after handling the exception" << std::endl;
 
     return 0;
 }
