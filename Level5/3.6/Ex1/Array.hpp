@@ -2,8 +2,6 @@
  * Objective:
  *   Header for my Array class. It manages a dynamic C array of Points
  *   (m_data) and its size, so the caller never has to call new or delete.
- * Changes:
- *   Wrapped in namespace Dave::Containers; refers to Point as CAD::Point
  */
 
 #ifndef ARRAY_HPP
