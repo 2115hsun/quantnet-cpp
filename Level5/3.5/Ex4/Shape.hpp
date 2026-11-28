@@ -1,10 +1,10 @@
 /*
  * Objective:
- *   Header for my Shape class, now an abstract base class with a pure virtual
- *   Draw().
- *
- * Changes from previous version (3.5 Exercise 3):
- *   - Added virtual void Draw() = 0.
+ *   Header for my Shape base class. It holds an id number and has a
+ *   default constructor (random id), a copy constructor, an assignment
+ *   operator, ToString() and ID().
+ * Changes:
+ *   Draw() is now a pure virtual function.
  */
 
 #ifndef SHAPE_HPP
@@ -12,13 +12,22 @@
 
 #include <string>
 
-class Shape
+namespace Dave::CAD
 {
-private:
-    // TODO
+    class Shape
+    {
+    private:
+        int m_id;
+    public:
+        Shape();
+        Shape(const Shape& source);
+        virtual void Draw() const = 0; // pure virtual function with no body
+        virtual ~Shape(); // virtual destructor ensures derived class destructors are called correctly
+        Shape& operator = (const Shape& source);
 
-public:
-    // TODO
-};
+        virtual std::string ToString() const; // virtual: the Object type will determine which ToString() is called at runtime
+        int ID() const;
+    };
+}
 
 #endif
