@@ -1,6 +1,7 @@
 /*
- * Objective:
- *   Adding circle operator. 
+ * Objective: Declaration of the Circle class (a centre Point and a radius).
+ * Changes:   operator<< moved into the class as a friend; reads m_centre,
+ *            m_radius directly
  */
 
 #ifndef CIRCLE_HPP

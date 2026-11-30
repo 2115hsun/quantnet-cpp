@@ -1,13 +1,7 @@
 /*
- * Objective:
- *   Header for my Point class with inline getters and setters, so short
- *   calls get copied in place instead of being real function calls.
- *
- * Changes from previous version (2.3 Exercise 6):
- *   - The setters are default inline: I define them inside the class.
- *   - The getters are normal inline: I define them below the class with
- *     the inline keyword. They have to stay in this header, or they won't
- *     get inlined.
+ * Objective: Declaration of the Point class (2D point: coordinates, distances,
+ *            operators).
+ * Changes:   Added operators -, *, +, ==, =, *=
  */
 
 #ifndef POINT_HPP

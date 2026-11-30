@@ -1,5 +1,7 @@
 /*
- * Objective: Implmentation of the Circle Class
+ * Objective: Implementation of the Circle class.
+ * Changes:   operator<< moved into the class as a friend; reads m_centre,
+ *            m_radius directly
  */
 #define _USE_MATH_DEFINES // Has to come before <cmath> so M_PI gets defined
 #include "Circle.hpp"

@@ -1,5 +1,7 @@
 /*
- * Objective: Adding various operators for my Point class
+ * Objective: Implementation of the Point class.
+ * Changes:   operator<< moved into the class as a friend; reads m_x, m_y
+ *            directly
  */
 
 #include "Point.hpp"

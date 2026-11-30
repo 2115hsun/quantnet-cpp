@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Implementation of my Array class from Array.hpp.
+ * Objective: Implementation of the Array class.
+ * Changes:   New class
  */
 
 #include "Array.hpp"

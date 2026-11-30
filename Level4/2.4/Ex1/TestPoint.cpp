@@ -1,7 +1,8 @@
 /*
- * Objective:
- *   Test program for Point, Line, and Circle classes and their operators. 
- *   Specifically the new Point operators (0, *, +, ==, =, *=) and the assignment operators for Line and Circle.
+ * Objective: Test program for Point, Line, and Circle classes and their
+ *            operators. Specifically the new Point operators (-, *, +, ==,
+ *            =, *=) and the assignment operators for Line and Circle.
+ * Changes:   Tests the new Point operators and Line/Circle assignment
  */
 
 #include <iostream>

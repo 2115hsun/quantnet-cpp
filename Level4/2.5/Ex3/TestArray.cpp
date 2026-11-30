@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Test program for my Array class.
+ * Objective: Test program for my Array class.
+ * Changes:   New test program for the Array class
  */
 
 #include <iostream>

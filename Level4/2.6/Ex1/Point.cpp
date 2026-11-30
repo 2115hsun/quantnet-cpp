@@ -1,5 +1,6 @@
 /*
- * Objective: Adding various operators for my Point class
+ * Objective: Implementation of the Point class.
+ * Changes:   Wrapped in namespace Dave::CAD
  */
 
 #include "Point.hpp"

@@ -1,9 +1,7 @@
 /*
- * Objective:
- *   Header for my Line class, now with an assignment operator.
- *
- * Changes from previous version (2.3 Exercise 5):
- *   - Added operator=.
+ * Objective: Declaration of the Line class (a line between two Points).
+ * Changes:   operator<< moved into the class as a friend; reads m_p1, m_p2
+ *            directly
  */
 
 #ifndef LINE_HPP

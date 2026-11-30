@@ -1,5 +1,5 @@
 /*
- * Objective: Adding various operators for my Point class
+ * Objective: Implementation of the Point class.
  */
 
 #include "Point.hpp"

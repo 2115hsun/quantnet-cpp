@@ -1,8 +1,8 @@
 /*
- * Objective:
- *   Test program that reaches my classes through their namespaces: the
- *   full name for Point, a using declaration for Line, a using directive
- *   for Containers, and a shorter alias for Dave::CAD for Circle.
+ * Objective: Test program that reaches my classes through their namespaces: the
+ *            full name for Point, a using declaration for Line, a using directive
+ *            for Containers, and a shorter alias for Dave::CAD for Circle.
+ * Changes:   New: full name, using declaration, using directive, namespace alias
  */
 
 #include <iostream>

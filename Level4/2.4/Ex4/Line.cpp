@@ -1,6 +1,7 @@
 /*
- * Objective:
- *   Implementation of my Line class from Line.hpp. Added assignment operator. 
+ * Objective: Implementation of the Line class.
+ * Changes:   operator<< moved into the class as a friend; reads m_p1, m_p2
+ *            directly
  */
 
 #include "Line.hpp"

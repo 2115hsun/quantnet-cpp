@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Implementation of my Line class from Line.hpp. Added assignment operator. 
+ * Objective: Implementation of the Line class.
+ * Changes:   Added global operator<<
  */
 
 #include "Line.hpp"

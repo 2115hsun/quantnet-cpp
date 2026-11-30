@@ -1,10 +1,7 @@
 /*
- * Objective:
- *   Header for my Point class with inline getters and setters, so short
- *   calls get copied in place instead of being real function calls.
- *
- * Changes from previous version:
- *   - Friend on the declaration inside the class. 
+ * Objective: Declaration of the Point class (2D point: coordinates, distances,
+ *            operators).
+ * Changes:   Wrapped in namespace Dave::CAD
  */
 
 #ifndef POINT_HPP

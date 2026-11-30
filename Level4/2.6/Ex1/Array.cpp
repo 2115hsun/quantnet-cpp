@@ -1,8 +1,7 @@
 /*
- * Objective:
- *   Implementation of my Array class from Array.hpp.
- * Changes:
- *   Wrapped in namespace Dave::Containers; refers to Point as CAD::Point
+ * Objective: Implementation of the Array class.
+ * Changes:   Wrapped in namespace Dave::Containers; refers to Point as
+ *            CAD::Point
  */
 
 #include "Array.hpp"

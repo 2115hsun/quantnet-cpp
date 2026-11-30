@@ -1,9 +1,8 @@
 /*
- * Objective:
- *   Test program for Point, Line, and Circle classes and their operators. 
- *   Specifically the new Point operators (0, *, +, ==, =, *=) and the assignment operators for Line and Circle.
- * Changes:
- *   Experiment using constructors as conversion operators
+ * Objective: Test program for Point, Line, and Circle classes and their
+ *            operators. Specifically the new Point operators (-, *, +, ==,
+ *            =, *=) and the assignment operators for Line and Circle.
+ * Changes:   Added the constructor-as-conversion experiment
  */
 
 #include <iostream>

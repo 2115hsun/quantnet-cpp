@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Adding circle operator. 
+ * Objective: Declaration of the Circle class (a centre Point and a radius).
+ * Changes:   Added assignment operator=
  */
 
 #ifndef CIRCLE_HPP

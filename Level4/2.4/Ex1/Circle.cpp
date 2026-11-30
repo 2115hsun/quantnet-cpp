@@ -1,5 +1,6 @@
 /*
- * Objective: Implmentation of the Circle Class
+ * Objective: Implementation of the Circle class.
+ * Changes:   Added assignment operator=
  */
 #define _USE_MATH_DEFINES // Has to come before <cmath> so M_PI gets defined
 #include "Circle.hpp"

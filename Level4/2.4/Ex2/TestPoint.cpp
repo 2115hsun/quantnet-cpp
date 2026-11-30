@@ -1,9 +1,8 @@
 /*
- * Objective:
- *   Test program for Point, Line, and Circle classes and their operators. 
- *   Specifically the new Point operators (0, *, +, ==, =, *=) and the assignment operators for Line and Circle.
- * Changes:
- *   Re-run tests using Ostream << Operator for all classes
+ * Objective: Test program for Point, Line, and Circle classes and their
+ *            operators. Specifically the new Point operators (-, *, +, ==,
+ *            =, *=) and the assignment operators for Line and Circle.
+ * Changes:   Prints with << instead of ToString()
  */
 
 #include <iostream>
