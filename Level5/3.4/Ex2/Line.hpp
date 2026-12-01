@@ -1,9 +1,6 @@
 /*
- * Objective:
- *   Header for my Line class, now with an assignment operator.
- *
- * Changes:
- *   - Derived from Shape class.
+ * Objective: Declaration of the Line class (a line between two Points).
+ * Changes:   Derives from Shape
  */
 
 #ifndef LINE_HPP

@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Adding circle operator. Derived from Shape class.
+ * Objective: Declaration of the Circle class (a centre Point and a radius).
+ * Changes:   Added Draw()
  */
 
 #ifndef CIRCLE_HPP
@@ -23,7 +23,7 @@ public:
     Circle(); // Default constructor
     Circle(const Point& centre, double radius); // Constructor with parameters
     Circle(const Circle& c); // Copy constructor
-    virtual void Draw() const; // Override the virtual Draw function from Shape
+    void Draw() const override; // Override the virtual Draw function from Shape
     ~Circle(); // Destructor
 
     const Point& CentrePoint() const; // Getter for centre point
@@ -36,7 +36,7 @@ public:
     double Area() const; // Area of the circle
     double Circumference() const; // Circumference of the circle
 
-    Circle& operator = (const Circle& source);
+    Circle& operator = (const Circle& source); // Assignment operator
 
     std::string ToString() const; // e.g. "Circle with centre at Point(0, 0) and radius 1"
 

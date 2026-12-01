@@ -1,8 +1,6 @@
 /*
- * Objective:
- *   Implementation of my Shape class from Shape.hpp.
- * Changes:
- *   Non-virtual Print() function added.
+ * Objective: Implementation of the Shape class.
+ * Changes:   Added Print(), which sends ToString() to cout
  */
 
 #include "Shape.hpp"

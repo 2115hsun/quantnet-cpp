@@ -1,8 +1,6 @@
 /*
- * Objective:
- *   Assign in the body instead of using the colon syntax
- * Changes:
- *   destructor prints, to test virtual destructors behavior.
+ * Objective: Implementation of the Line class.
+ * Changes:   The destructor prints a line
  */
 
 #include "Line.hpp"

@@ -1,8 +1,7 @@
 /*
- * Objective: Implmentation of the Circle Class
- * 
- * Changes:
- *   Derived from Shape class
+ * Objective: Implementation of the Circle class.
+ * Changes:   Constructors call the Shape constructors and operator= calls
+ *            Shape::operator=
  */
 #define _USE_MATH_DEFINES
 #include "Circle.hpp"

@@ -1,5 +1,7 @@
 /*
- * Objective: Adding print to assignmnet operators 
+ * Objective: Implementation of the Point class.
+ * Changes:   Constructors call the Shape constructors and operator= calls
+ *            Shape::operator=
  */
 
 #include "Point.hpp"
@@ -99,7 +101,7 @@ Point& Point::operator = (const Point& p)
 
     m_x = p.m_x;
     m_y = p.m_y;
-    // Shape::operator=(p);
+    Shape::operator=(p);
     std::cout << "Point assigned at (" << m_x << ", " << m_y << ")" << std::endl; // Print assignment message
     return *this;
 }

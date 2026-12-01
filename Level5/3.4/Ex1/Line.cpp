@@ -1,6 +1,7 @@
 /*
- * Objective:
- *   Assign in the body instead of using the colon syntax
+ * Objective: Implementation of the Line class.
+ * Changes:   Kept an assign-in-body version of the default constructor,
+ *            commented out, to compare with the colon syntax
  */
 
 #include "Line.hpp"

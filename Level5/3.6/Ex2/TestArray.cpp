@@ -1,9 +1,7 @@
 /*
- * Objective:
- *   Test program that accesses an out-of-bounds element and catches the thrown 
- *   OutOfBoundsException. 
- * Changes:
- *   Updated to catch ArrayException instead of int for out-of-bounds access.
+ * Objective: Test program that accesses an out-of-bounds element and catches the
+ *            thrown OutOfBoundsException.
+ * Changes:   Catches ArrayException instead of int
  */
 
 #include <iostream>

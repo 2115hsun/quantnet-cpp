@@ -1,7 +1,6 @@
 /*
- * Objective: Adding print to assignmnet operators \
- * Changes:
- *   Added ToString() to include Shape::ToString() for polymorphic behavior.
+ * Objective: Implementation of the Point class.
+ * Changes:   Added Draw(), which prints some text to simulate drawing
  */
 
 #include "Point.hpp"

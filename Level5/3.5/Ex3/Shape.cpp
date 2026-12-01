@@ -1,6 +1,5 @@
 /*
- * Objective:
- *   Implementation of my Shape class from Shape.hpp.
+ * Objective: Implementation of the Shape class.
  */
 
 #include "Shape.hpp"

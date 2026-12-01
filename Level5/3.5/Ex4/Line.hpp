@@ -1,9 +1,6 @@
 /*
- * Objective:
- *   Header for my Line class, now with an assignment operator.
- *
- * Changes:
- *   - Derived from Shape class.
+ * Objective: Declaration of the Line class (a line between two Points).
+ * Changes:   Added Draw()
  */
 
 #ifndef LINE_HPP
@@ -26,7 +23,7 @@ public:
     Line(); // Default constructor
     Line (const Point& p1, const Point& p2); // Constructor with parameters
     Line(const Line& l); // Copy constructor
-    virtual void Draw() const; // Override the virtual Draw function from Shape
+    void Draw() const override; // Override the virtual Draw function from Shape
     ~Line(); // Destructor
 
     const Point& P1() const; // Getter for the start point

@@ -1,6 +1,6 @@
 /*
- * Objective:
- *   Create and print Point and Line objects.
+ * Objective: Create a Point and a Line and print them with Shape::Print().
+ * Changes:   Replaced the Draw() test with the Print() test
  */
 
 #include <iostream>

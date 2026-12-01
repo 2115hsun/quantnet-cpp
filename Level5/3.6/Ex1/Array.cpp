@@ -1,9 +1,6 @@
 /*
- * Objective:
- *   Implementation of my Array class from Array.hpp.
- * Changes:
- *   Add throw to stop the function immediately and sends a value up to whoever called it
- *   (used in element access functions for invalid indices)
+ * Objective: Implementation of the Array class.
+ * Changes:   GetElement(), SetElement() and [] throw -1 for a bad index
  */
 
 #include "Array.hpp"

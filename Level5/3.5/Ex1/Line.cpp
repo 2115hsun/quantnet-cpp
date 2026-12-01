@@ -1,7 +1,5 @@
 /*
- * Objective:
- *   Assign in the body instead of using the colon syntax
- *   Derived from Shape class
+ * Objective: Implementation of the Line class.
  */
 
 #include "Line.hpp"

@@ -1,9 +1,5 @@
 /*
- * Objective:
- *   Header for my Array class. It manages a dynamic C array of Points
- *   (m_data) and its size, so the caller never has to call new or delete.
- * Changes:
- *   Wrapped in namespace Dave::Containers; refers to Point as CAD::Point
+ * Objective: Declaration of the Array class (a dynamic array of Points).
  */
 
 #ifndef ARRAY_HPP
@@ -16,8 +12,8 @@ namespace Dave::Containers {
 class Array
 {
 private:
-    CAD::Point* m_data;
-    int m_size;
+    CAD::Point* m_data; // Dynamic C array of Points
+    int m_size; // Number of elements
 
 public:
     Array(); // Default constructor

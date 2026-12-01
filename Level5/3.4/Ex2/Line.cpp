@@ -1,7 +1,7 @@
 /*
- * Objective:
- *   Assign in the body instead of using the colon syntax
- *   Derived from Shape class
+ * Objective: Implementation of the Line class.
+ * Changes:   Constructors call the Shape constructors and operator= calls
+ *            Shape::operator=
  */
 
 #include "Line.hpp"

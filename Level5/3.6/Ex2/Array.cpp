@@ -1,8 +1,6 @@
 /*
- * Objective:
- *   Implementation of my Array class from Array.hpp.
- * Changes:
- *   Throws OutOfBoundsException for invalid indices instead of using -1
+ * Objective: Implementation of the Array class.
+ * Changes:   Throws OutOfBoundsException instead of -1
  */
 
 #include "Array.hpp"

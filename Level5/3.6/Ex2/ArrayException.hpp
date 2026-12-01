@@ -1,7 +1,7 @@
 /*
- * Objective:
- *   Base class for my array exceptions, with an abstract GetMessage().
- *   I implement it here in the header.
+ * Objective: Declaration and implementation of my array exceptions:
+ *            ArrayException, with an abstract GetMessage(), and
+ *            OutOfBoundsException, which stores the bad index.
  */
 
 #ifndef ARRAYEXCEPTION_HPP
@@ -25,7 +25,7 @@ namespace Dave::Containers
     class OutOfBoundsException : public ArrayException
     {
     private:
-        int m_index;
+        int m_index; // The index that was out of bounds
 
     public:
         // Constructor taking the invalid index

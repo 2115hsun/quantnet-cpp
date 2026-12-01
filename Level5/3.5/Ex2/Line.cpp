@@ -1,8 +1,6 @@
 /*
- * Objective:
- *   Assign in the body instead of using the colon syntax
- * Changes:
- *   Added ToString() to include Shape::ToString() for polymorphic behavior.
+ * Objective: Implementation of the Line class.
+ * Changes:   ToString() starts with Shape::ToString(), so the ID is printed
  */
 
 #include "Line.hpp"

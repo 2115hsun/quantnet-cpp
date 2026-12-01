@@ -1,5 +1,6 @@
 /*
- * Objective: Adding print to assignmnet operators 
+ * Objective: Implementation of the Point class.
+ * Changes:   The assignment operator prints a line
  */
 
 #include "Point.hpp"

@@ -1,10 +1,6 @@
 /*
- * Objective:
- *   Header for my Shape base class. It holds an id number and has a
- *   default constructor (random id), a copy constructor, an assignment
- *   operator, ToString() and ID().
- * Changes:
- *   Added virtual keyword to ToString() to enable polymorphic behavior.
+ * Objective: Declaration of the Shape base class (the ID every shape has).
+ * Changes:   ToString() is virtual
  */
 
 #ifndef SHAPE_HPP
@@ -17,15 +13,15 @@ namespace Dave::CAD
     class Shape
     {
     private:
-        int m_id;
+        int m_id; // ID number, set to a random number
     public:
-        Shape();
-        Shape(const Shape& source);
-        ~Shape();
-        Shape& operator = (const Shape& source);
+        Shape(); // Default constructor, gives the shape a random ID
+        Shape(const Shape& source); // Copy constructor, copies the ID
+        ~Shape(); // Destructor
+        Shape& operator = (const Shape& source); // Assignment operator, copies the ID
 
         virtual std::string ToString() const; // virtual: the Object type will determine which ToString() is called at runtime
-        int ID() const;
+        int ID() const; // Getter for the ID
     };
 }
 

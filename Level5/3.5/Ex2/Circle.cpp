@@ -1,8 +1,6 @@
 /*
- * Objective: Implmentation of the Circle Class
- * 
- * Changes:
- *   Added ToString() to include Shape::ToString() for polymorphic behavior.
+ * Objective: Implementation of the Circle class.
+ * Changes:   ToString() starts with Shape::ToString(), so the ID is printed
  */
 #define _USE_MATH_DEFINES
 #include "Circle.hpp"

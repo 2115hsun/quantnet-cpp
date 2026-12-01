@@ -1,6 +1,7 @@
 /*
- * Objective:
- *   Test the creation and drawing of various shapes using polymorphism.
+ * Objective: Test the creation and drawing of various shapes using polymorphism.
+ * Changes:   Replaced the destructor test with an array of 10 shapes that are
+ *            drawn and then deleted
  */
 
 #include <iostream>
@@ -13,6 +14,11 @@ int main()
 {
     using namespace Dave::CAD;
     Shape* shapes[10];
+
+// First Draw() in Shape had an empty body (a generic shape has nothing to draw).
+// Now it is pure virtual (=0): no body is provided. 
+// and every derived class must provide its own Draw(). 
+
     shapes[0] = new Point(7, 7); // If compiled with shapes[0] = new Shape; this would fail due to error: invalid new-expression of abstract class type 'Shape'. 
     // Shape has a pure virtual Draw(), so it can't be instantiated
     shapes[1] = new Point;

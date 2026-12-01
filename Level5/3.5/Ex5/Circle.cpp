@@ -1,7 +1,5 @@
 /*
- * Objective: Implmentation of the Circle Class
- * Changes:
- *   destructor prints, to test virtual destructors behavior.
+ * Objective: Implementation of the Circle class.
  */
 #define _USE_MATH_DEFINES
 #include "Circle.hpp"

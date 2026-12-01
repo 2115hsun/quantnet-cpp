@@ -1,10 +1,6 @@
 /*
- * Objective:
- *   Header for my Shape base class. It holds an id number and has a
- *   default constructor (random id), a copy constructor, an assignment
- *   operator, ToString() and ID().
- * Changes:
- *   Draw() is now a pure virtual function.
+ * Objective: Declaration of the Shape base class (the ID every shape has).
+ * Changes:   Added the pure virtual Draw()
  */
 
 #ifndef SHAPE_HPP
@@ -17,16 +13,16 @@ namespace Dave::CAD
     class Shape
     {
     private:
-        int m_id;
+        int m_id; // ID number, set to a random number
     public:
-        Shape();
-        Shape(const Shape& source);
+        Shape(); // Default constructor, gives the shape a random ID
+        Shape(const Shape& source); // Copy constructor, copies the ID
         virtual void Draw() const = 0; // pure virtual function with no body
         virtual ~Shape(); // virtual destructor ensures derived class destructors are called correctly
-        Shape& operator = (const Shape& source);
+        Shape& operator = (const Shape& source); // Assignment operator, copies the ID
 
         virtual std::string ToString() const; // virtual: the Object type will determine which ToString() is called at runtime
-        int ID() const;
+        int ID() const; // Getter for the ID
     };
 }
 

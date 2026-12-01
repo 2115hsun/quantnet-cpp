@@ -1,7 +1,6 @@
 /*
- * Objective:
- *   Test program for the Shape hierarchy, with the code from the
- *   assignment and my answers to its questions.
+ * Objective: Same test as 3.4 Exercise 2, run again now that ToString() is
+ *            virtual.
  */
 
 #include <iostream>
@@ -34,5 +33,9 @@ int main()
     p2 = p;
     std::cout << "Copied Point: " << p2 << ", ID: " << p2.ID() << std::endl;
     std::cout << "Original ID: " << p.ID() << std::endl;
+
+    // Yes, the ToString() function of a Point is called and prints Shape pointer points to: Point(10, 20)
+    
     return 0;
+
 }
