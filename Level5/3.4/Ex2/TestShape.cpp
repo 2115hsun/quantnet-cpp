@@ -33,6 +33,7 @@ int main()
     p2 = p;
     std::cout << "Copied Point: " << p2 << ", ID: " << p2.ID() << std::endl; 
     std::cout << "Original ID: " << p.ID() << std::endl;  // with Shape::operator=(p) commented out in Point::operator=(), 
-    //ID is not copied (15724 v. 18467) because a user-written operator= does not call the base version automatically.
+    // ID is not copied (15724 v. 18467) because a user-written operator= does not call the base version automatically.
+    // Without Shape::operator=(p) commented out, ID is copied and match the original. 
     return 0; 
 }

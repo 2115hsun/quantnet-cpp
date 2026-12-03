@@ -35,7 +35,7 @@ int main()
     // Create and copy Point p to new point.
     Point p2;
     p2 = p;
-    std::cout << "Copied Point: " << p2 << ", ID: " << p2.ID() << std::endl; // with Shape::operator=(p) commented out in Point::operator=(), 
+    std::cout << "Copied Point: " << p2 << ", ID: " << p2.ID() << std::endl; // with Shape::operator=(p) called in Point::operator=(), 
         //ID is copied 18467 from the original point.
     std::cout << "Original ID: " << p.ID() << std::endl;
     return 0;
