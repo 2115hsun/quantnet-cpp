@@ -1,7 +1,5 @@
 /*
- * Objective: Test program that accesses an out-of-bounds element and catches the
- *            thrown OutOfBoundsException.
- * Changes:   Catches ArrayException instead of int
+ * Objective: Tests the templated Array class by creating an Array<Point> and performing various operations on it.
  */
 
 #include <iostream>
@@ -12,18 +10,21 @@
 
 int main()
 {
+    using namespace Dave::CAD;
     using namespace Dave::Containers;
 
-    // Array arr(3);
-    // std::cout << arr[5] << std::endl; // Purposely accessing out-of-bounds index to trigger exception
-    // std::cout << "After the bad access" << std::endl;
-
-    // The above segment does not print the exception because there is no handler and the program will call std::terminate()
-    // Now we will add a try/catch block to handle the exception
-
     try {
-        Array arr(3);
-        std::cout << arr[5] << std::endl; // Purposely accessing out-of-bounds index to trigger exception
+        // Create an Array<Point> with 3 elements
+        Array<Point> points(3);
+        points.SetElement(0, Point(1, 2));
+        points.SetElement(1, Point(3, 4));
+        points.SetElement(2, Point(5, 6));
+        // Print every element 
+        for (int i = 0; i < points.Size(); ++i) {
+            std::cout << points[i] << std::endl;
+        }
+        // Out-of-bounds test
+        std::cout << points[5] << std::endl; // Purposely accessing out-of-bounds index to trigger exception
     } catch (const ArrayException& ex) {
         std::cout << "Error: " << ex.GetMessage() << std::endl;
     }

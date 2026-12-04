@@ -33,6 +33,13 @@ public:
     const T& operator[](int index) const; // Access element by index (const version)
 };
 
-} // namespace Dave::Containers
+} 
+// Without the link TestArray.cpp can't see the function bodies. Including the .cpp allow the TestArray.cpp to build the Array<Point> itself. 
+// In Array.cpp, its first few lines have already defined ARRAY_CPP, so when the header reached #ifndef ARRAY_CPP again, it skips it. 
+// Without this guard, Array.cpp would pull itself again and lead to a redefinition error.
+
+#ifndef ARRAY_CPP // added per homework pdf's Tip
+#include "Array.cpp"
+#endif
 
 #endif
