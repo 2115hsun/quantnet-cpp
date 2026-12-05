@@ -10,17 +10,23 @@
 
 namespace Dave::Containers {
 template <typename T>
-class NumericArray
+class NumericArray: public Array<T>
 {
-private:
-    // TODO
 
 public:
-    // TODO
+    NumericArray();
+    NumericArray(int size);
+    NumericArray(const NumericArray<T>& other);
+    NumericArray<T>& operator=(const NumericArray<T>& other); // assignment operator
+    NumericArray<T> operator *(double factor) const; // scales every element by a factor 
+    NumericArray<T> operator +(const NumericArray<T>& other) const; // adds another NumericArray element-wise
+    T DotProduct (const NumericArray<T>& other) const; // takes another NumericArray and computes the dot product element-wise
+    ~NumericArray();
+
 };
 } // namespace Dave::Containers
 
-#ifndef NumericArray_cpp // Must be the same name as in NumericArray.cpp
+#ifndef NUMERICARRAY_CPP // Must be the same name as in NumericArray.cpp
 #include "NumericArray.cpp"
 #endif
 
