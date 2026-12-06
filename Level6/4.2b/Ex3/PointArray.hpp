@@ -10,13 +10,15 @@
 #include "Point.hpp"
 
 namespace Dave::Containers {
-class PointArray
+class PointArray : public Array<CAD::Point>
 {
-private:
-    // TODO
-
 public:
-    // TODO
+    PointArray(); // default constructor
+    PointArray(int size); // constructor with size
+    PointArray(const PointArray& other); // copy constructor
+    PointArray& operator=(const PointArray& other); // assignment operator
+    double Length() const; // computes the total length of the path through all the points
+    ~PointArray(); // destructor
 };
 } // namespace Dave::Containers
 
