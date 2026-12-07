@@ -1,29 +1,37 @@
 /*
  * Objective: Declaration of the Stack template class (uses an Array to store its
  *            elements).
- * Changes:   Push() and Pop() catch the array exception and throw a stack
- *            exception instead
  */
 
 #ifndef STACK_HPP
 #define STACK_HPP
 
 #include "Array.hpp"
-#include "StackException.hpp"
 
 namespace Dave::Containers {
 template <typename T>
 class Stack
 {
 private:
-    // TODO
+    Array<T> m_array; // underlying array to store stack elements
+    int m_current; // index of the next free slot in the stack
 
 public:
-    // TODO
+    // The usual 5 special member functions: default constructor, copy constructor, assignment operator, destructor, and a constructor with size
+    Stack();
+    Stack(int size);
+    Stack(const Stack<T>& other);
+    Stack<T>& operator=(const Stack<T>& other);
+    ~Stack();
+
+    void Push(const T& item); // Store the element at the current position in the embedded array. 
+    T Pop(); // Not void, it decrements the current position and then returns the element at that position. 
+
+   
 };
 } // namespace Dave::Containers
 
-#ifndef Stack_cpp // Must be the same name as in Stack.cpp
+#ifndef STACK_CPP // Must be the same name as in Stack.cpp
 #include "Stack.cpp"
 #endif
 
