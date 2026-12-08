@@ -1,0 +1,48 @@
+/*
+ * Objective: Declaration of the Circle class (a centre Point and a radius).
+ */
+
+#ifndef CIRCLE_HPP
+#define CIRCLE_HPP
+
+#include <string>
+#include "Point.hpp"
+#include "Shape.hpp"
+#include <cmath>
+#include <sstream>
+
+namespace Dave::CAD {
+class Circle: public Shape
+{
+private:
+    Point m_centre; // Centre point
+    double m_radius; // Radius
+
+public:
+    Circle(); // Default constructor
+    Circle(const Point& centre, double radius); // Constructor with parameters
+    Circle(const Circle& c); // Copy constructor
+    virtual void Draw() const; // Override the virtual Draw function from Shape
+    ~Circle(); // Destructor
+
+    const Point& CentrePoint() const; // Getter for centre point
+    double Radius() const; // Getter for radius
+
+    void CentrePoint(const Point& centre); // Setter for centre point
+    void Radius(double radius); // Setter for radius
+
+    double Diameter() const; // Diameter of the circle
+    double Area() const; // Area of the circle
+    double Circumference() const; // Circumference of the circle
+
+    Circle& operator = (const Circle& source); // Assignment operator
+
+    std::string ToString() const; // e.g. "Circle with centre at Point(0, 0) and radius 1"
+
+    friend std::ostream& operator << (std::ostream& os, const Circle& c); // Friend for output stream operator
+};
+
+
+} // namespace Dave::CAD
+
+#endif /* CIRCLE_HPP */
