@@ -1,7 +1,9 @@
 /*
- * Objective: Declaration of the Point class (2D point: coordinates, distances,
- *            operators).
- * Changes:   Added global operator<<
+ * Objective:
+ *   Header for my Point class with inline getters and setters, so short
+ *   calls get copied in place instead of being real function calls.
+ * Changes from previous version:
+ *   Added global operator<< for outputting a Point to a stream.
  */
 
 #ifndef POINT_HPP
