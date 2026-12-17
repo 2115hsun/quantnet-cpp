@@ -9,7 +9,7 @@
 #include <vector>
 
 namespace Dave::Options {
-// TODO: declare the mesh function
+std::vector<double> Mesh(double start, double end, double h); // start, start + h, ..., end
 } // namespace Dave::Options
 
 #endif
