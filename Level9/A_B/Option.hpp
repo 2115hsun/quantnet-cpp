@@ -20,24 +20,33 @@ private:
     OptionType m_type; // Call or Put
 
 public:
-    Option(const OptionParams& params, OptionType type); // Constructor, calls Validate()
+    Option(const OptionParams& params, OptionType type); // Constructor
     Option(const Option& source); // Copy constructor
-    virtual ~Option(); // Virtual destructor
+    virtual ~Option(); // Destructor
     Option& operator = (const Option& source); // Assignment operator
 
-    virtual double Price() const = 0; // Option price, defined by each option kind
+    virtual double Price() const = 0; // Pure virtual function for option price
 
-    virtual double Delta() const; // Default: DeltaFD() with a small h
-    virtual double Gamma() const; // Default: GammaFD() with a small h
-    double DeltaFD(double h) const; // Delta by divided differences in S
-    double GammaFD(double h) const; // Gamma by divided differences in S
+    virtual double Delta() const; // virtual function for delta
+    virtual double Gamma() const; // virtual function for gamma
+    
+    double DeltaFD(double h) const; // Finite difference approximation for delta
+    double GammaFD(double h) const; // Finite difference approximation for gamma
 
-    virtual void Validate() const; // Throws InvalidParameterException for a bad parameter
+    // Getters: read-only access to parameters and type
+    const OptionParams& GetParams() const;
+    OptionType GetType() const;
 
-    void SetParams(const OptionParams& params); // Change the parameters, then Validate()
-    const OptionParams& Params() const; // Getter for the parameters
-    OptionType Type() const; // Getter for the option type
-    void toggle(); // Switch between Call and Put
+    // Setters: modify parameters and type
+    void SetParams(const OptionParams& params);
+    void SetType(OptionType type);
+
+    // Flip the option type (Call <-> Put)
+    void toggle(); // Flip the option type (Call <-> Put)
+
+protected:
+    virtual void Validate(const OptionParams& params, OptionType type) const; // Validate option parameters and type
+
 };
 } // namespace Dave::Options
 

@@ -5,5 +5,5 @@
 #include "Mesh.hpp"
 
 namespace Dave::Options {
-// TODO: Mesh() (fill with start + i * h)
+// TODO
 } // namespace Dave::Options
