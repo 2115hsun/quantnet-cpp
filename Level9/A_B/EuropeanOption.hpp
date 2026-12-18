@@ -20,6 +20,10 @@ public:
     // Price() overrides the pure virtual function in the base class Option
     double Price() const override;
 
+    // Parity function to check put-call parity
+    double ParityPrice() const;
+    bool ParityHolds(double call, double put, double tol) const;
+
 protected:
     void Validate(const OptionParams& params, OptionType type) const override; // Validation function
 
@@ -28,6 +32,7 @@ private:
     double D1() const; // Helper function to calculate d1 in the Black-Scholes formula
     double D2() const; // Helper function to calculate d2 in the Black-Scholes formula
     double N(double x) const; // Helper function to calculate the cumulative distribution function of the standard normal distribution
+    double ParityRHS() const; // Helper function to calculate the right-hand side of the put-call parity equation
 
 };
 } // namespace Dave::Options

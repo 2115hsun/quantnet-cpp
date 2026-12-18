@@ -92,4 +92,27 @@ namespace Dave::Options {
     }
 
 
+    // Put-Call Parity functions
+    double EuropeanOption::ParityRHS() const
+    {
+        double K = GetParams().K;
+        double T = GetParams().T;
+        double r = GetParams().r;
+        double S = GetParams().S;
+        double b = GetParams().b;
+        return S * std::exp((b - r) * T) - K * std::exp(-r * T);
+    }
+
+    double EuropeanOption::ParityPrice() const
+    {
+        if (GetType() == OptionType::Call)
+            return Price() - ParityRHS();
+        else
+            return Price() + ParityRHS();
+    }
+
+    bool EuropeanOption::ParityHolds(double call, double put, double tol) const
+    {
+        return std::abs(call - put - ParityRHS()) < tol;
+    }
 } // namespace Dave::Options
