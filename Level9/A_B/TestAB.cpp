@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <cmath>
 #include "OptionParams.hpp"
 #include "OptionException.hpp"
 #include "Option.hpp"
@@ -158,6 +159,7 @@ int main()
         }
 
         // Using MatrixPricer to compute a grid of greeks
+        callGammaDeltaOption.SetParams(gamma_deltaParams);
         std::vector<std::vector<OptionParams>> greeksgrid;
         std::vector<OptionParams> Srow;
         for (double s: Mesh(60, 150, 5))            
@@ -180,7 +182,9 @@ int main()
 
         // Print the computed delta grid
         std::vector<std::vector<double>> deltaGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, DeltaOf()); 
+        std::vector<std::vector<double>> deltaFDGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, DeltaFDOf(0.01)); 
         std::vector<std::vector<double>> gammaGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, GammaOf()); 
+        std::vector<std::vector<double>> gammaFDGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, GammaFDOf(0.01)); 
         for (size_t i = 0; i < deltaGrid.size(); ++i)
         {
             if (i == 0)
@@ -195,6 +199,17 @@ int main()
                     std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
                 std::cout << "Delta at grid[" << i << "][" << j << "] = " << deltaGrid[i][j] << std::endl;
             }
+            std::cout << "\nA2(d): exact vs finite difference (h = 0.01)" << std::endl; 
+            for (size_t j = 0; j < deltaFDGrid[i].size(); ++j)
+            {
+                if (i == 0)
+                    std::cout << "S = " << greeksgrid[i][j].S << ", ";
+                else if (i == 1)
+                    std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
+                std::cout << "DeltaFD= " << deltaFDGrid[i][j] << ", exact = " << deltaGrid[i][j];
+                std::cout << ", difference = " << deltaFDGrid[i][j] - deltaGrid[i][j] << std::endl;
+            }
+
         }
         for (size_t i = 0; i < gammaGrid.size(); ++i)
         {
@@ -210,10 +225,33 @@ int main()
                     std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
                 std::cout << "Gamma at grid[" << i << "][" << j << "] = " << gammaGrid[i][j] << std::endl;
             }
+            std::cout << "\nA2(d): exact vs finite difference (h = 0.01)" << std::endl;
+            for (size_t j = 0; j < gammaFDGrid[i].size(); ++j)
+            {
+                if (i == 0)
+                    std::cout << "S = " << greeksgrid[i][j].S << ", ";
+                else if (i == 1)
+                    std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
+                std::cout << "GammaFD= " << gammaFDGrid[i][j] << ", exact = " << gammaGrid[i][j];
+                std::cout << ", difference = " << gammaFDGrid[i][j] - gammaGrid[i][j] << std::endl;
+            }
         }
 
-        
+        // Using MatrixPricer to compute finite difference approximations of delta and gamma
+        callGammaDeltaOption.SetParams(gamma_deltaParams); 
+        std::cout << std::scientific << std::setprecision(6);
+        double exactDelta = callGammaDeltaOption.Delta();
+        double exactGamma = callGammaDeltaOption.Gamma();
 
+        for (double h = 1.0; h >= 1e-10; h /= 10)
+        {
+            double dFD = callGammaDeltaOption.DeltaFD(h);
+            double gFD = callGammaDeltaOption.GammaFD(h);
+            std::cout << "h = " << h << ", DeltaFD = " << dFD << ", GammaFD = " << gFD << ", Delta error = " << std::abs(dFD - exactDelta) << ", Gamma error = " << std::abs(gFD - exactGamma) << std::endl;
+        }
+        std::cout << std::defaultfloat; 
+
+        // Comparing
 
     }
     catch (const OptionException& e)

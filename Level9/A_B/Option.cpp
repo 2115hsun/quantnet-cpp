@@ -82,11 +82,43 @@ void Option::Validate(const OptionParams& params, OptionType type) const
 
 }
 
-// Stubs 
-double Option::Delta() const {return 0.0;}
-double Option::Gamma() const {return 0.0;}
+// Finite difference approximations for delta and gamma
+double Option::DeltaFD(double h) const
+{
+    OptionParams original = m_params; // Copy the original parameters to restore later
+    m_params.S += h; // bump up 
+    double priceUp = Price(); // price with S bumped up
+    m_params = original;
+    m_params.S -= h; // bump down
+    double priceDown = Price(); // price with S bumped down
+    m_params = original;
+    return (priceUp - priceDown) / (2 * h);
 
-double Option::DeltaFD(double h) const { return 0.0; }
-double Option::GammaFD(double h) const { return 0.0; }
+
+}
+double Option::GammaFD(double h) const
+{
+    OptionParams original = m_params;
+    m_params.S += h; // bump up 
+    double priceUp = Price(); // price with S bumped up
+    m_params = original;
+    m_params.S -= h;
+    double priceDown = Price(); // price with S bumped down
+    m_params = original;
+    double price = Price(); // price with original S
+    return (priceUp - 2 * price + priceDown) / (h * h);
+}
+
+// Base implementations for delta and gamma using finite difference approximations
+double Option::Delta() const 
+{
+    return DeltaFD(1e-4 * m_params.S); // Use a small step size for finite difference approximation
+}
+double Option::Gamma() const 
+{
+    return GammaFD(1e-4 * m_params.S); // Use a small step size for finite difference approximation
+}
+
+
 
 } // namespace Dave::Options

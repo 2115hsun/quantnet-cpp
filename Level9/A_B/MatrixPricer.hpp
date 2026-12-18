@@ -9,7 +9,7 @@
 #include <vector>
 
 namespace Dave::Options {
-struct PriceOf
+struct PriceOf // Functor to compute the price of an option
 {
     double operator()(const Option& o) const
     {
@@ -17,7 +17,7 @@ struct PriceOf
     }
 };
 
-struct DeltaOf
+struct DeltaOf // Functor to compute the delta of an option
 {
     double operator()(const Option& o) const
     {
@@ -25,7 +25,7 @@ struct DeltaOf
     }
 };
 
-struct GammaOf
+struct GammaOf // Functor to compute the gamma of an option
 {
     double operator()(const Option& o) const
     {
@@ -33,6 +33,27 @@ struct GammaOf
     }
 };
 
+struct DeltaFDOf // Functor to compute the finite difference approximation of delta
+{
+    double h; // remembered step size 
+    explicit DeltaFDOf(double step) : h(step) {}
+    double operator()(const Option& o) const
+    {
+        return o.DeltaFD(h);
+    } 
+};
+
+struct GammaFDOf // Functor to compute the finite difference approximation of gamma
+{
+    double h; // remembered step size 
+    explicit GammaFDOf(double step) : h(step) {}
+    double operator()(const Option& o) const
+    {
+        return o.GammaFD(h);
+    }
+};
+
+// Template function to price a row of options using the specified functor
 template <typename Compute>
 std::vector<double> PriceRow(const std::vector<OptionParams>& row,
                              Option& option, Compute compute)
@@ -44,9 +65,10 @@ std::vector<double> PriceRow(const std::vector<OptionParams>& row,
         results.push_back(compute(option));
     }
     return results;
-    // Return the computed row of option prices
+    // Return the computed row of option prices or Greeks
 };
 
+// Template function to price a matrix of options using the specified functor
 template <typename Compute>
 std::vector<std::vector<double>> MatrixPricer(const std::vector<std::vector<OptionParams>>& grid,
                                               Option& option, Compute compute)

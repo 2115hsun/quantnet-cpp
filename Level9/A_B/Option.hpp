@@ -16,7 +16,7 @@ enum class OptionType { Call, Put };
 class Option
 {
 private:
-    OptionParams m_params; // S, K, T, r, sig, b
+    OptionParams mutable m_params; // S, K, T, r, sig, b
     OptionType m_type; // Call or Put
 
 public:
