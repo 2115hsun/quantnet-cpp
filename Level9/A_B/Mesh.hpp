@@ -7,9 +7,11 @@
 #define MESH_HPP
 
 #include <vector>
+#include <cmath>
 
 namespace Dave::Options {
-// TODO
+//Declaration of the global mesh function
+std::vector<double> Mesh(double start, double end, double step);
 } // namespace Dave::Options
 
 #endif

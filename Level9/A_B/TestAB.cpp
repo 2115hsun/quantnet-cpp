@@ -17,6 +17,7 @@ int main()
 {
     try 
     {
+        // Test European call and put options with different sets of parameters
         OptionParams params{60, 65, 0.25, 0.08, 0.3, 0.08};
         EuropeanOption callOption(params, OptionType::Call);
         std::cout << std::setprecision(6)<< "Call option price: " << callOption.Price() << std::endl;
@@ -45,6 +46,68 @@ int main()
         EuropeanOption putOption4(params4, OptionType::Put);
         std::cout << std::setprecision(6)<< "Put option 4 price: " << putOption4.Price() << std::endl;
         std::cout << std::setprecision(6)<< "Call and Put option 4 parity holds: " << std::boolalpha << callOption4.ParityHolds(callOption4.Price(), putOption4.Price(), 1e-6) << std::endl;
+
+
+        // Mesh of underlying prices and corresponding call option prices
+        std::vector<double> Ss = Mesh(10, 50, 1);
+        std::vector<double> prices;
+        EuropeanOption opt (params, OptionType::Call);
+
+        std::cout << "Mesh prices:" << std::endl;
+
+        for (double p : Ss)
+        {
+            OptionParams paramsMesh = opt.GetParams();
+            paramsMesh.S = p;
+            opt.SetParams(paramsMesh);
+            prices.push_back(opt.Price());
+        }
+
+        std::cout << "Call price vs underlying:" << std::endl;
+        for (size_t i = 0; i < Ss.size(); ++i)
+        {
+            std::cout << "S = " << Ss[i] << ", Call price = " << prices[i] << std::endl;
+        }
+
+        // Using MatrixPricer to compute a grid of option prices
+        std::vector<std::vector<OptionParams>> grid;
+        std::vector<OptionParams> Trow;
+        for (double t: Mesh(0.25, 2.0, 0.25))            
+        {
+            OptionParams paramsMesh = params; // We cannot use opt.GetParams() because we want to vary T independently
+            paramsMesh.T = t;
+            Trow.push_back(paramsMesh);
+        }
+        grid.push_back(Trow);   
+
+        // Using MatrixPricer to compute sigma grid 
+        std::vector<OptionParams> sigmaRow;
+        for (double sigma: Mesh(0.1, 0.5, 0.1))
+        {
+            OptionParams paramsMesh = params;
+            paramsMesh.sig = sigma;
+            sigmaRow.push_back(paramsMesh);
+        }
+        grid.push_back(sigmaRow);
+
+        // Print the computed price grid
+        std::vector<std::vector<double>> priceGrid = MatrixPricer(grid, callOption, PriceOf()); 
+        for (size_t i = 0; i < priceGrid.size(); ++i)
+        {
+            if (i == 0)
+                std::cout << "Prices varying with T:" << std::endl;
+            else if (i == 1)
+                std::cout << "Prices varying with sigma:" << std::endl;
+            for (size_t j = 0; j < priceGrid[i].size(); ++j)
+            {
+                if (i == 0)
+                    std::cout << "T = " << grid[i][j].T << ", ";
+                else if (i == 1)
+                    std::cout << "sigma = " << grid[i][j].sig << ", ";
+                std::cout << "Price at grid[" << i << "][" << j << "] = " << priceGrid[i][j] << std::endl;
+            }
+        }
+
     }
     catch (const OptionException& e)
     {
