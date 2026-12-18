@@ -91,7 +91,6 @@ namespace Dave::Options {
             return K * std::exp(-r * T) * N(-d2) - S * std::exp((b - r) * T) * N(-d1);
     }
 
-
     // Put-Call Parity functions
     double EuropeanOption::ParityRHS() const
     {
@@ -115,4 +114,35 @@ namespace Dave::Options {
     {
         return std::abs(call - put - ParityRHS()) < tol;
     }
+
+    // Probability density function of the standard normal distribution
+    double EuropeanOption::n(double x) const
+    {
+        boost::math::normal_distribution<> dist(0.0, 1.0);
+        return pdf(dist, x);
+    }
+
+    // Delta and Gamma functions
+    double EuropeanOption::Delta() const
+    {
+        double T = GetParams().T;
+        double r = GetParams().r;
+        double b = GetParams().b;
+        double d1 = D1();
+        if (GetType() == OptionType::Call)
+            return std::exp((b - r) * T) * N(d1);
+        else
+            return std::exp((b - r) * T) * (N(d1) - 1.0);
+    }
+
+    double EuropeanOption::Gamma() const
+    {
+        double T = GetParams().T;
+        double r = GetParams().r;
+        double b = GetParams().b;
+        double S = GetParams().S;
+        double d1 = D1();
+        return std::exp((b - r) * T) * n(d1) / (S * GetParams().sig * std::sqrt(T));
+    }
+
 } // namespace Dave::Options

@@ -108,6 +108,113 @@ int main()
             }
         }
 
+        // Test a specific params for gamma for call and put future option pricing 
+        OptionParams gamma_deltaParams{105, 100, 0.5, 0.1, 0.36, 0.0};
+        EuropeanOption callGammaDeltaOption(gamma_deltaParams, OptionType::Call);
+        EuropeanOption putGammaDeltaOption(gamma_deltaParams, OptionType::Put);
+
+        std::cout << "Gamma for call option: " << callGammaDeltaOption.Gamma() << std::endl;
+        std::cout << "Gamma for put option: " << putGammaDeltaOption.Gamma() << std::endl;
+        std::cout << "Delta for call option: " << callGammaDeltaOption.Delta() << std::endl;
+        std::cout << "Delta for put option: " << putGammaDeltaOption.Delta() << std::endl;
+
+        // Using Mesh to compute a grid of gammas and deltas for the option 
+        std::vector<double> deltaSs = Mesh(10, 50, 1);
+        std::vector<double> deltas;
+        EuropeanOption deltaopt (gamma_deltaParams, OptionType::Call);
+
+        std::cout << "Mesh prices:" << std::endl;
+
+        for (double p : deltaSs)
+        {
+            OptionParams paramsMesh = deltaopt.GetParams();
+            paramsMesh.S = p;
+            deltaopt.SetParams(paramsMesh);
+            deltas.push_back(deltaopt.Delta());
+        }
+
+        std::cout << "Call delta vs underlying:" << std::endl;
+        for (size_t i = 0; i < deltaSs.size(); ++i)
+        {
+            std::cout << "S = " << deltaSs[i] << ", Call delta = " << deltas[i] << std::endl;
+        }
+
+        // clear the vector and test a new mesh value 
+        deltas.clear();
+        deltaSs = Mesh(60, 150, 5); // new mesh with different step size
+
+        for (double p : deltaSs)
+        {
+            OptionParams paramsMesh = deltaopt.GetParams();
+            paramsMesh.S = p;
+            deltaopt.SetParams(paramsMesh);
+            deltas.push_back(deltaopt.Delta());
+        }
+
+        std::cout << "Call delta vs underlying (new mesh):" << std::endl;
+        for (size_t i = 0; i < deltaSs.size(); ++i)
+        {
+            std::cout << "S = " << deltaSs[i] << ", Call delta = " << deltas[i] << std::endl;
+        }
+
+        // Using MatrixPricer to compute a grid of greeks
+        std::vector<std::vector<OptionParams>> greeksgrid;
+        std::vector<OptionParams> Srow;
+        for (double s: Mesh(60, 150, 5))            
+        {
+            OptionParams paramsMesh = gamma_deltaParams;
+            paramsMesh.S = s;
+            Srow.push_back(paramsMesh);
+        }
+        greeksgrid.push_back(Srow);   
+
+        // Using MatrixPricer to compute sigma grid 
+        std::vector<OptionParams> sigmaRow2;
+        for (double sigma: Mesh(0.1, 0.5, 0.1))
+        {
+            OptionParams paramsMesh = gamma_deltaParams;
+            paramsMesh.sig = sigma;
+            sigmaRow2.push_back(paramsMesh);
+        }
+        greeksgrid.push_back(sigmaRow2);
+
+        // Print the computed delta grid
+        std::vector<std::vector<double>> deltaGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, DeltaOf()); 
+        std::vector<std::vector<double>> gammaGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, GammaOf()); 
+        for (size_t i = 0; i < deltaGrid.size(); ++i)
+        {
+            if (i == 0)
+                std::cout << "Delta varying with S:" << std::endl;
+            else if (i == 1)
+                std::cout << "Delta varying with sigma:" << std::endl;
+            for (size_t j = 0; j < deltaGrid[i].size(); ++j)
+            {
+                if (i == 0)
+                    std::cout << "S = " << greeksgrid[i][j].S << ", ";
+                else if (i == 1)
+                    std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
+                std::cout << "Delta at grid[" << i << "][" << j << "] = " << deltaGrid[i][j] << std::endl;
+            }
+        }
+        for (size_t i = 0; i < gammaGrid.size(); ++i)
+        {
+            if (i == 0)
+                std::cout << "Gammas varying with S:" << std::endl;
+            else if (i == 1)
+                std::cout << "Gammas varying with sigma:" << std::endl;
+            for (size_t j = 0; j < gammaGrid[i].size(); ++j)
+            {
+                if (i == 0)
+                    std::cout << "S = " << greeksgrid[i][j].S << ", ";
+                else if (i == 1)
+                    std::cout << "sigma = " << greeksgrid[i][j].sig << ", ";
+                std::cout << "Gamma at grid[" << i << "][" << j << "] = " << gammaGrid[i][j] << std::endl;
+            }
+        }
+
+        
+
+
     }
     catch (const OptionException& e)
     {

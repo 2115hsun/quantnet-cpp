@@ -3,9 +3,10 @@
  */
 
 #include "Option.hpp"
-#ifndef PRICEOF_HPP
-#define PRICEOF_HPP
+#ifndef MATRIXPRICER_HPP
+#define MATRIXPRICER_HPP
 #include <cmath>
+#include <vector>
 
 namespace Dave::Options {
 struct PriceOf
@@ -13,6 +14,22 @@ struct PriceOf
     double operator()(const Option& o) const
     {
         return o.Price();
+    }
+};
+
+struct DeltaOf
+{
+    double operator()(const Option& o) const
+    {
+        return o.Delta();
+    }
+};
+
+struct GammaOf
+{
+    double operator()(const Option& o) const
+    {
+        return o.Gamma();
     }
 };
 
@@ -44,4 +61,4 @@ std::vector<std::vector<double>> MatrixPricer(const std::vector<std::vector<Opti
 
 } // namespace Dave::Options
 
-#endif // PRICEOF_HPP
+#endif // MATRIXPRICER_HPP
