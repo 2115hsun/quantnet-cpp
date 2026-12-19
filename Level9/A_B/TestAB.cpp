@@ -6,6 +6,7 @@
 #include <iomanip>
 #include <cmath>
 #include <string>
+#include <fstream>
 #include "OptionParams.hpp"
 #include "OptionException.hpp"
 #include "Option.hpp"
@@ -345,10 +346,32 @@ void RunB()    // perpetual American
                 std::cout << "sigma = " << perpgrid[i][j].sig << ", ";
             std::cout << "Price at grid[" << i << "][" << j << "] = " << perpPriceGrid[i][j] << std::endl;
         }
-
-
     }
 }
+
+    // Part E, excel visulization
+void RunE()
+    { 
+        OptionParams params{60, 65, 0.25, 0.08, 0.3, 0.08};
+        std::vector<double> Ss = Mesh(40, 90, 1);
+        std::vector<double> prices;
+        EuropeanOption opt(params, OptionType::Call);
+
+        for (double p : Ss)
+        {
+            OptionParams paramsMesh = opt.GetParams();
+            paramsMesh.S = p;
+            opt.SetParams(paramsMesh);
+            prices.push_back(opt.Price());
+        }
+
+        std::ofstream out("priceVsS.csv");
+        out << "S,CallPrice\n";
+        for (size_t i = 0; i < Ss.size(); ++i)
+            out << Ss[i] << "," << prices[i] << "\n";
+
+        std::cout << "Wrote priceVsS.csv (" << Ss.size() << " rows)" << std::endl;
+    }
 
 
 int main(int argc, char* argv[])
@@ -360,6 +383,7 @@ int main(int argc, char* argv[])
         if (part == "A1" || part == "all") RunA1();
         if (part == "A2" || part == "all") RunA2();
         if (part == "B"  || part == "all") RunB();
+        if (part == "E"  || part == "all") RunE();
     }
     catch (const OptionException& e)
     {
