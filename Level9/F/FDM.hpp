@@ -12,8 +12,6 @@
 #define FDM_CPP
 
 #include "ParabolicPDE.hpp"
-#include "UtilitiesDJD/VectorsAndMatrices/Vector.cpp"
-#include "UtilitiesDJD/VectorsAndMatrices/ArrayMechanisms.cpp"
 
 #include <iostream>
 using namespace std;
