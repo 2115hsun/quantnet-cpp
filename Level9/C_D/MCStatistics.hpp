@@ -7,9 +7,29 @@
 #define MCSTATISTICS_HPP
 
 #include <vector>
+#include <cmath>
 
 namespace Dave::Options {
-// TODO
+template <typename Container>
+double SD(const Container& payoffs, double r, double t)
+{
+    double sum = 0.0, sumSq = 0.0;
+    double M = static_cast<double>(payoffs.size());
+    for (const auto& payoff : payoffs)
+    {
+        sum += payoff;
+        sumSq += payoff * payoff;
+    }
+    return sqrt((sumSq - sum*sum/M) / (M - 1)) * exp(-r*t);
+}
+
+template <typename Container>
+double SE(const Container& payoffs, double r, double t)
+{
+    double sd = SD(payoffs, r, t);
+    double M = static_cast<double>(payoffs.size());
+    return sd / sqrt(M);
+}
 } // namespace Dave::Options
 
 #endif

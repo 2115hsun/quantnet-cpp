@@ -28,7 +28,7 @@ template <class T> void print(const std::vector<T>& myList)
 	std::cout << std::endl << "Size of vector is " << myList.size() << "\n[";
 
 	// We must use a const iterator here, otherwise we get a compiler error.
-	std::vector<T>::const_iterator i;
+	typename std::vector<T>::const_iterator i;
 	for (i = myList.begin(); i != myList.end(); ++i)
 	{
 			std::cout << *i << ",";
@@ -71,12 +71,12 @@ int main()
 {
 	std::cout <<  "1 factor MC with explicit Euler\n";
 	OptionData myOption;
-	myOption.K = 65.0;
-	myOption.T = 0.25;
+	myOption.K = 100;
+	myOption.T = 30.0;
 	myOption.r = 0.08;
 	myOption.sig = 0.3;
 	myOption.type = -1;	// Put -1, Call +1
-	double S_0 = 60;
+	double S_0 = 100;
 	
 	long N = 100;
 	std::cout << "Number of subintervals in time: ";
@@ -149,7 +149,7 @@ int main()
 	delete myNormal;
 
 	std::cout << "Price, after discounting: " << price << ", " << std::endl;
-	std::cout << "Number of times origin is hit: " << coun << endl;
+	std::cout << "Number of times origin is hit: " << coun << std::endl;
 
 	return 0;
 }
