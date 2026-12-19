@@ -2,10 +2,10 @@
  * Objective: Declaration of the MatrixPricer template and its functors.
  */
 
-#include "Option.hpp"
+
 #ifndef MATRIXPRICER_HPP
 #define MATRIXPRICER_HPP
-#include <cmath>
+#include "Option.hpp"
 #include <vector>
 
 namespace Dave::Options {
