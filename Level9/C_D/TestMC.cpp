@@ -19,6 +19,7 @@
 #include "OptionData.hpp" 
 #include "UtilitiesDJD/RNG/NormalGenerator.hpp"
 #include "UtilitiesDJD/Geometry/Range.cpp"
+#include "MCStatistics.hpp"
 #include <cmath>
 #include <iostream>
 
@@ -72,10 +73,10 @@ int main()
 	std::cout <<  "1 factor MC with explicit Euler\n";
 	OptionData myOption;
 	myOption.K = 100;
-	myOption.T = 30.0;
-	myOption.r = 0.08;
-	myOption.sig = 0.3;
-	myOption.type = -1;	// Put -1, Call +1
+	myOption.T = 1.0;
+	myOption.r = 0.0;
+	myOption.sig = 0.2;
+	myOption.type = 1;	// Put -1, Call +1
 	double S_0 = 100;
 	
 	long N = 100;
@@ -112,6 +113,8 @@ int main()
 	int coun = 0; // Number of times S hits origin
 
 	// A.
+	std::vector<double> payoffs;
+	payoffs.reserve(NSim);
 	for (long i = 1; i <= NSim; ++i)
 	{ // Calculate a path at each iteration
 			
@@ -139,6 +142,7 @@ int main()
 		}
 			
 		double tmp = myOption.myPayOffFunction(VNew);
+		payoffs.push_back(tmp);
 		price += (tmp)/double(NSim);
 	}
 	
@@ -150,6 +154,8 @@ int main()
 
 	std::cout << "Price, after discounting: " << price << ", " << std::endl;
 	std::cout << "Number of times origin is hit: " << coun << std::endl;
+	std::cout << "Standard deviation: " << Dave::Options::SD(payoffs, myOption.r, myOption.T) << std::endl;
+	std::cout << "Standard error: " << Dave::Options::SE(payoffs, myOption.r, myOption.T) << std::endl;
 
 	return 0;
 }
