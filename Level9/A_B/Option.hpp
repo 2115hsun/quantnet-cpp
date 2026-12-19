@@ -16,7 +16,7 @@ enum class OptionType { Call, Put };
 class Option
 {
 private:
-    OptionParams mutable m_params; // S, K, T, r, sig, b
+    OptionParams mutable m_params; // Using mutable so the const member functions can bump S temporarily 
     OptionType m_type; // Call or Put
 
 public:
@@ -46,6 +46,8 @@ public:
 
 protected:
     virtual void Validate(const OptionParams& params, OptionType type) const; // Validate option parameters and type
+    // Validation is proteced and virtual because ach option adds its own specific checks on top of the base validation
+    // For example, EuropeanOption might check that T > 0, sig > 0, etc. while perpetual checks b < r for calls. 
 
 };
 } // namespace Dave::Options

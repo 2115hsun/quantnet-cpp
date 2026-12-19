@@ -102,6 +102,7 @@ namespace Dave::Options {
         return S * std::exp((b - r) * T) - K * std::exp(-r * T);
     }
 
+// Parity price calculation returns the opposite type's price 
     double EuropeanOption::ParityPrice() const
     {
         if (GetType() == OptionType::Call)
@@ -110,7 +111,7 @@ namespace Dave::Options {
             return Price() + ParityRHS();
     }
 
-    bool EuropeanOption::ParityHolds(double call, double put, double tol) const
+    bool EuropeanOption::ParityHolds(double call, double put, double tol) const // Checks a given call and put price against the parity relation
     {
         return std::abs(call - put - ParityRHS()) < tol;
     }
@@ -122,7 +123,7 @@ namespace Dave::Options {
         return pdf(dist, x);
     }
 
-    // Delta and Gamma functions
+    // Delta and Gamma functions, which override the divided difference approximations in the base Option class
     double EuropeanOption::Delta() const
     {
         double T = GetParams().T;

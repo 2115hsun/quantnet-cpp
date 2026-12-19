@@ -10,7 +10,7 @@ namespace Dave::Options {
 Option::Option(const OptionParams& params, OptionType type)
     : m_params(params), m_type(type)
 {
-    Validate(params, type);
+    Validate(params, type); 
 }
 
 // copy constructor
