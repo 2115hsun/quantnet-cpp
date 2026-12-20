@@ -20,12 +20,17 @@ using namespace Dave::Options;
 void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
 {
     // A1(a) and (b): Batches 1-4. Each prints call and put prices and checks parity
+    std::cout << "\n=== A1(a)/(b): Batches 1-4, prices and put-call parity ===" << std::endl;
     OptionParams params{60, 65, 0.25, 0.08, 0.3, 0.08};
     EuropeanOption callOption(params, OptionType::Call);
     std::cout << std::setprecision(6)<< "Call option price: " << callOption.Price() << std::endl;
     EuropeanOption putOption(params, OptionType::Put);
     std::cout << std::setprecision(6)<< "Put option price: " << putOption.Price() << std::endl;
     std::cout << std::setprecision(6)<< "Call and Put option parity holds: " << std::boolalpha << callOption.ParityHolds(callOption.Price(), putOption.Price(), 1e-6) << std::endl;
+    std::cout << "Put via parity (from call): " << callOption.ParityPrice() << std::endl;
+    std::cout << "Call via parity (from put): " << putOption.ParityPrice() << std::endl;
+    std::cout << "Parity check with a wrong put (+0.01): " << std::boolalpha
+          << callOption.ParityHolds(callOption.Price(), putOption.Price() + 0.01, 1e-6) << std::endl;
 
     OptionParams params2{100, 100, 1, 0, 0.2, 0.0};
     EuropeanOption callOption2(params2, OptionType::Call);
@@ -33,6 +38,10 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
     EuropeanOption putOption2(params2, OptionType::Put);
     std::cout << std::setprecision(6)<< "Put option 2 price: " << putOption2.Price() << std::endl;
     std::cout << std::setprecision(6)<< "Call and Put option 2 parity holds: " << std::boolalpha << callOption2.ParityHolds(callOption2.Price(), putOption2.Price(), 1e-6) << std::endl;
+    std::cout << "Put via parity (from call): " << callOption2.ParityPrice() << std::endl;
+    std::cout << "Call via parity (from put): " << putOption2.ParityPrice() << std::endl;
+    std::cout << "Parity check with a wrong put (+0.01): " << std::boolalpha
+          << callOption2.ParityHolds(callOption2.Price(), putOption2.Price() + 0.01, 1e-6) << std::endl;
 
     OptionParams params3{5, 10, 1.0, 0.12, 0.5, 0.12};
     EuropeanOption callOption3(params3, OptionType::Call);
@@ -40,6 +49,10 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
     EuropeanOption putOption3(params3, OptionType::Put);
     std::cout << std::setprecision(6)<< "Put option 3 price: " << putOption3.Price() << std::endl;
     std::cout << std::setprecision(6)<< "Call and Put option 3 parity holds: " << std::boolalpha << callOption3.ParityHolds(callOption3.Price(), putOption3.Price(), 1e-6) << std::endl;
+    std::cout << "Put via parity (from call): " << callOption3.ParityPrice() << std::endl;
+    std::cout << "Call via parity (from put): " << putOption3.ParityPrice() << std::endl;   
+    std::cout << "Parity check with a wrong put (+0.01): " << std::boolalpha
+          << callOption3.ParityHolds(callOption3.Price(), putOption3.Price() + 0.01, 1e-6) << std::endl;
 
     OptionParams params4{100, 100, 30, 0.08, 0.3, 0.08};
     EuropeanOption callOption4(params4, OptionType::Call);
@@ -47,7 +60,10 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
     EuropeanOption putOption4(params4, OptionType::Put);
     std::cout << std::setprecision(6)<< "Put option 4 price: " << putOption4.Price() << std::endl;
     std::cout << std::setprecision(6)<< "Call and Put option 4 parity holds: " << std::boolalpha << callOption4.ParityHolds(callOption4.Price(), putOption4.Price(), 1e-6) << std::endl;
-
+    std::cout << "Put via parity (from call): " << callOption4.ParityPrice() << std::endl;
+    std::cout << "Call via parity (from put): " << putOption4.ParityPrice() << std::endl;
+    std::cout << "Parity check with a wrong put (+0.01): " << std::boolalpha
+          << callOption4.ParityHolds(callOption4.Price(), putOption4.Price() + 0.01, 1e-6) << std::endl;
 
     // A1(c): call price for S=10 to 50. One option is reused and updated with SetParams
     std::vector<double> Ss = Mesh(10, 50, 1);
@@ -62,6 +78,7 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
         prices.push_back(opt.Price());
     }
 
+    std::cout << "\n=== A1(c): call price over S mesh (Batch 1) ===" << std::endl;
     std::cout << "Call price vs underlying:" << std::endl;
     for (size_t i = 0; i < Ss.size(); ++i)
     {
@@ -91,6 +108,7 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
 
     // PriceOf() tells MatrixPricer how to compute the price for each OptionParams in the grid
     std::vector<std::vector<double>> priceGrid = MatrixPricer(grid, callOption4, PriceOf());
+    std::cout << "\n=== A1(d): matrix pricer ===" << std::endl;
     for (size_t i = 0; i < priceGrid.size(); ++i)
     {
         if (i == 0)
@@ -106,6 +124,7 @@ void RunA1()   // batches, parity, A1(c) mesh, A1(d) matrix
             std::cout << "Price at grid[" << i << "][" << j << "] = " << priceGrid[i][j] << std::endl;
         }
     }
+
 }
 // A2(a)-(d): Greeks for European options
 void RunA2()   
@@ -115,6 +134,7 @@ void RunA2()
     EuropeanOption callGammaDeltaOption(gamma_deltaParams, OptionType::Call);
     EuropeanOption putGammaDeltaOption(gamma_deltaParams, OptionType::Put);
 
+    std::cout << "\n=== A2(a): exact delta and gamma ===" << std::endl;
     std::cout << "Gamma for call option: " << callGammaDeltaOption.Gamma() << std::endl;
     std::cout << "Gamma for put option: " << putGammaDeltaOption.Gamma() << std::endl;
     std::cout << "Delta for call option: " << callGammaDeltaOption.Delta() << std::endl;
@@ -125,8 +145,6 @@ void RunA2()
     std::vector<double> deltas;
     EuropeanOption deltaopt (gamma_deltaParams, OptionType::Call);
 
-    std::cout << "Mesh prices:" << std::endl;
-
     for (double p : deltaSs)
     {
         OptionParams paramsMesh = deltaopt.GetParams();
@@ -135,6 +153,7 @@ void RunA2()
         deltas.push_back(deltaopt.Delta());
     }
 
+    std::cout << "\n=== A2(b): call delta over S mesh ===" << std::endl;
     std::cout << "Call delta vs underlying:" << std::endl;
     for (size_t i = 0; i < deltaSs.size(); ++i)
     {
@@ -186,6 +205,7 @@ void RunA2()
     std::vector<std::vector<double>> deltaFDGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, DeltaFDOf(0.01));
     std::vector<std::vector<double>> gammaGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, GammaOf());
     std::vector<std::vector<double>> gammaFDGrid = MatrixPricer(greeksgrid, callGammaDeltaOption, GammaFDOf(0.01));
+    std::cout << "\n=== A2(c): matrix pricer for delta and gamma ===" << std::endl;
     for (size_t i = 0; i < deltaGrid.size(); ++i)
     {
         if (i == 0)
@@ -244,6 +264,7 @@ void RunA2()
     double exactDelta = callGammaDeltaOption.Delta();
     double exactGamma = callGammaDeltaOption.Gamma();
 
+    std::cout << "\n=== A2(d): accuracy of FD vs h at S = 105 ===" << std::endl;
     for (double h = 1.0; h >= 1e-10; h /= 10)
     {
         double dFD = callGammaDeltaOption.DeltaFD(h);
@@ -259,6 +280,7 @@ void RunB()    // perpetual American
     // B(a)-(b) Compute prices and Greeks for perpetual American call and put options
     OptionParams perpParams{110, 100, 1.0, 0.1, 0.1, 0.02};
     Dave::Options::PerpetualAmericanOption perpetualCall(perpParams, OptionType::Call);
+    std::cout << "\n=== B(a): perpetual American call and put ===" << std::endl;
     std::cout << "Perpetual American Call option price: " << perpetualCall.Price() << std::endl;
     Dave::Options::PerpetualAmericanOption perpetualPut(perpParams, OptionType::Put);
     std::cout << "Perpetual American Put option price: " << perpetualPut.Price() << std::endl;
@@ -275,8 +297,6 @@ void RunB()    // perpetual American
     Dave::Options::PerpetualAmericanOption perpCall (perpParams, OptionType::Call);
     Dave::Options::PerpetualAmericanOption perpPut (perpParams, OptionType::Put);
 
-    std::cout << "Mesh prices:" << std::endl;
-
     for (double p : perpSs)
     {
         OptionParams paramsMesh = perpCall.GetParams();
@@ -285,6 +305,7 @@ void RunB()    // perpetual American
         perpCallprices.push_back(perpCall.Price());
     }
 
+    std::cout << "\n=== B(b): perpetual prices over S mesh ===" << std::endl;
     std::cout << "Call price vs underlying:" << std::endl;
     for (size_t i = 0; i < perpSs.size(); ++i)
     {
@@ -330,6 +351,7 @@ void RunB()    // perpetual American
 
     // Print the computed price grid
     std::vector<std::vector<double>> perpPriceGrid = MatrixPricer(perpgrid, perpCall, PriceOf());
+    std::cout << "\n=== B(c): matrix pricer for perpetuals ===" << std::endl;
     for (size_t i = 0; i < perpPriceGrid.size(); ++i)
     {
         if (i == 0)
@@ -368,6 +390,7 @@ void RunE()
         for (size_t i = 0; i < Ss.size(); ++i)
             out << Ss[i] << "," << prices[i] << "\n";
 
+        std::cout << "\n=== E: Excel output ===" << std::endl;
         std::cout << "Wrote priceVsS.csv (" << Ss.size() << " rows)" << std::endl;
     }
 
