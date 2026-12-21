@@ -160,7 +160,7 @@ void RunA2()
         std::cout << "S = " << deltaSs[i] << ", Call delta = " << deltas[i] << std::endl;
     }
 
-    // A2(c): clear the vector and test a new mesh value
+    // A2(b): clear the vector and test a new mesh value
     deltas.clear();
     deltaSs = Mesh(60, 150, 5); // new mesh with different step size
 
@@ -178,7 +178,7 @@ void RunA2()
         std::cout << "S = " << deltaSs[i] << ", Call delta = " << deltas[i] << std::endl;
     }
 
-    // A2(d): Using MatrixPricer to compute a grid of greeks
+    // A2(c): Using MatrixPricer to compute a grid of greeks
     callGammaDeltaOption.SetParams(gamma_deltaParams);
     std::vector<std::vector<OptionParams>> greeksgrid;
     std::vector<OptionParams> Srow;
@@ -280,7 +280,7 @@ void RunB()    // perpetual American
     // B(a)-(b) Compute prices and Greeks for perpetual American call and put options
     OptionParams perpParams{110, 100, 1.0, 0.1, 0.1, 0.02};
     Dave::Options::PerpetualAmericanOption perpetualCall(perpParams, OptionType::Call);
-    std::cout << "\n=== B(a): perpetual American call and put ===" << std::endl;
+    std::cout << "\n=== B(a)/(b): perpetual American call and put ===" << std::endl;
     std::cout << "Perpetual American Call option price: " << perpetualCall.Price() << std::endl;
     Dave::Options::PerpetualAmericanOption perpetualPut(perpParams, OptionType::Put);
     std::cout << "Perpetual American Put option price: " << perpetualPut.Price() << std::endl;
@@ -305,7 +305,7 @@ void RunB()    // perpetual American
         perpCallprices.push_back(perpCall.Price());
     }
 
-    std::cout << "\n=== B(b): perpetual prices over S mesh ===" << std::endl;
+    std::cout << "\n=== B(c): perpetual prices over S mesh ===" << std::endl;
     std::cout << "Call price vs underlying:" << std::endl;
     for (size_t i = 0; i < perpSs.size(); ++i)
     {
@@ -351,7 +351,7 @@ void RunB()    // perpetual American
 
     // Print the computed price grid
     std::vector<std::vector<double>> perpPriceGrid = MatrixPricer(perpgrid, perpCall, PriceOf());
-    std::cout << "\n=== B(c): matrix pricer for perpetuals ===" << std::endl;
+    std::cout << "\n=== B(d): matrix pricer for perpetuals ===" << std::endl;
     for (size_t i = 0; i < perpPriceGrid.size(); ++i)
     {
         if (i == 0)

@@ -1,5 +1,5 @@
 /*
- * Objective: Implementation of the EuropeanOption class by using struct and member functions.
+ * Objective: Declaration of the EuropeanOption class by using struct and member functions.
  */
 
 #ifndef EUROPEANOPTION_HPP

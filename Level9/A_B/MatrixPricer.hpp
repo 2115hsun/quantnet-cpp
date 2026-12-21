@@ -66,7 +66,7 @@ std::vector<double> PriceRow(const std::vector<OptionParams>& row,
     }
     return results;
     // Return the computed row of option prices or Greeks
-};
+}
 
 // Template function to price a matrix of options using the specified functor
 template <typename Compute>
