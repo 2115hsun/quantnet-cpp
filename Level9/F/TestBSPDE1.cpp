@@ -30,7 +30,7 @@ namespace BS // Black Scholes
 	double D = 0.0; // aka q
 	double S0 = 100;
 	bool isCall = true;          // false = put, true = call
-	double Smax = 20*BS::K;        // move Smax here so the boundaries can use it
+	double Smax = 20*BS::K;        // uses 5*BS::K for Batches 1-3
 
 	double mySigma (double x, double t)
 	{
@@ -102,7 +102,7 @@ int main()
 	std::cout << "Enter number of time steps N: ";
 	std::cin >> N;
 
-	double Smax = 20*BS::K;			// Magix
+	double Smax = 20*BS::K;			// uses 5*BS::K for Batches 1-3
 
 	std::cout << "start FDM\n";
 	FDMDirector fdir(Smax, BS::T, J, N);
