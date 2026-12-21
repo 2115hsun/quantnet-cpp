@@ -24,13 +24,13 @@ using namespace std;
 namespace BS // Black Scholes
 {
 	double sig = 0.3;
-	double K = 100;
-	double T = 30.0;
+	double K = 65;
+	double T = 0.35;
 	double r = 0.08;
 	double D = 0.0; // aka q
-	double S0 = 100;
-	bool isCall = true;          // false = put, true = call
-	double Smax = 20*BS::K;        // uses 5*BS::K for Batches 1-3
+	double S0 = 60;
+	bool isCall = false;          // false = put, true = call
+	double Smax = 5*BS::K;        // uses 5*BS::K for Batches 1-3
 
 	double mySigma (double x, double t)
 	{
@@ -102,7 +102,7 @@ int main()
 	std::cout << "Enter number of time steps N: ";
 	std::cin >> N;
 
-	double Smax = 20*BS::K;			// uses 5*BS::K for Batches 1-3
+	double Smax = 5*BS::K;			// uses 5*BS::K for Batches 1-3
 
 	std::cout << "start FDM\n";
 	FDMDirector fdir(Smax, BS::T, J, N);
