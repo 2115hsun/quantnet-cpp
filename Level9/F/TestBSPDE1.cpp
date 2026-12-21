@@ -25,7 +25,7 @@ namespace BS // Black Scholes
 {
 	double sig = 0.3;
 	double K = 65;
-	double T = 0.35;
+	double T = 0.25;
 	double r = 0.08;
 	double D = 0.0; // aka q
 	double S0 = 60;
